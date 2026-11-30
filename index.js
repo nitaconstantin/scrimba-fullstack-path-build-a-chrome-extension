@@ -5,7 +5,7 @@ const ulEl = document.getElementById("ul-el")
 
 inputBtn.addEventListener("click", function() {
     myLeads.push(inputEl.value)
-    // 3. clear the input field
+    // 3. clear out the input field
     inputEl.value = '';
     renderLeads();
 })
