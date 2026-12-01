@@ -4,6 +4,7 @@ const inputBtn = document.getElementById("input-btn")
 const ulEl = document.getElementById("ul-el")
 // Store the delete button in a deleteBtn variable
 const deleteBtn = document.querySelector('#delete-btn');
+const tabBtn = document.querySelector('#tab-btn');
 
 
 let leadsFromLocalStorage = JSON.parse(localStorage.getItem('myLeads'));
@@ -13,6 +14,16 @@ if(leadsFromLocalStorage){
     myLeads = leadsFromLocalStorage;
     render(myLeads);
 }
+
+const tabs = [
+    {url: "https://www.linkedin.com/in/per-harald-borgen/"}
+]
+
+tabBtn.addEventListener('click', function(){
+    myLeads.push(tabs[0]['url']);
+    localStorage.setItem('myLeads', JSON.stringify(myLeads));
+    render(myLeads);
+})
 
 function render(leads) {
     let listItems = ""
