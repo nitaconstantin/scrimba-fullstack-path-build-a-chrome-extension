@@ -2,15 +2,25 @@ let myLeads = []
 const inputEl = document.getElementById("input-el")
 const inputBtn = document.getElementById("input-btn")
 const ulEl = document.getElementById("ul-el")
+// Store the delete button in a deleteBtn variable
+const deleteBtn = document.querySelector('#delete-btn');
 
 
 let leadsFromLocalStorage = JSON.parse(localStorage.getItem('myLeads'));
-// 1. Check if leadsFromLocalStorage is truthy
-// 2. If so, set myLeads to its value and call renderLeads()
+// Check if leadsFromLocalStorage is truthy
+// If so, set myLeads to its value and call renderLeads()
 if(leadsFromLocalStorage){
     myLeads = leadsFromLocalStorage;
     renderLeads();
 }
+
+// Listen for double clicks on the delete button (google it!)
+deleteBtn.addEventListener('dblclick', function(){
+    localStorage.clear();
+    myLeads = [];
+    renderLeads()
+})
+// When clicked, clear localStorage, myLeads, and the DOM
 
 
 inputBtn.addEventListener("click", function() {
